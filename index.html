@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta
+			name="description"
+			content="Software engineer portfolio featuring backend, financial trading, iGaming integrations and real-time systems."
+		/>
+		<meta name="color-scheme" content="dark" />
+		<title>Software Engineer | Backend &amp; Real-Time Systems</title>
+		<style>
+			:root {
+				--bg: #0b1020;
+				--panel: #121a2e;
+				--panel2: #19243b;
+				--line: #2b3852;
+				--text: #e8eef9;
+				--muted: #9aacc8;
+				--accent: #6ee7cb;
+				--blue: #83b5ff;
+				--amber: #f8c77e;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				margin: 0;
+				background: radial-gradient(circle at 80% 0%, #17304b 0%, transparent 35%), var(--bg);
+				color: var(--text);
+				font:
+					16px/1.7 Inter,
+					ui-sans-serif,
+					system-ui,
+					-apple-system,
+					"Segoe UI",
+					sans-serif;
+			}
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+			.wrap {
+				max-width: 1100px;
+				margin: auto;
+				padding: 0 25px;
+			}
+			.nav {
+				position: sticky;
+				top: 0;
+				background: #0b1020ed;
+				border-bottom: 1px solid var(--line);
+				backdrop-filter: blur(12px);
+				z-index: 10;
+			}
+			.nav .wrap {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 15px;
+				min-height: 65px;
+			}
+			.brand {
+				font-weight: 800;
+				letter-spacing: 0.04em;
+				color: var(--text);
+			}
+			.links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 17px;
+				font-size: 13px;
+			}
+			.hero {
+				padding: 92px 0 65px;
+			}
+			.eyebrow {
+				color: var(--accent);
+				font-size: 13px;
+				font-weight: 800;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+			}
+			h1 {
+				font-size: clamp(37px, 6vw, 67px);
+				line-height: 1.08;
+				letter-spacing: -0.045em;
+				margin: 13px 0 20px;
+			}
+			h2 {
+				font-size: 29px;
+				letter-spacing: -0.025em;
+				margin: 0 0 12px;
+			}
+			h3 {
+				font-size: 19px;
+				margin: 0 0 8px;
+			}
+			.lead {
+				font-size: 19px;
+				color: #c3d0e4;
+				max-width: 780px;
+			}
+			.muted,
+			small {
+				color: var(--muted);
+			}
+			.chips {
+				display: flex;
+				gap: 9px;
+				flex-wrap: wrap;
+				margin: 22px 0;
+			}
+			.chip {
+				padding: 5px 11px;
+				border: 1px solid #34506b;
+				border-radius: 999px;
+				background: #17273b;
+				color: #bcd9e9;
+				font-size: 12px;
+			}
+			.actions {
+				display: flex;
+				gap: 12px;
+				flex-wrap: wrap;
+				margin-top: 28px;
+			}
+			.btn {
+				display: inline-block;
+				padding: 11px 18px;
+				border-radius: 10px;
+				background: var(--accent);
+				color: #071b23;
+				font-weight: 800;
+			}
+			.btn.secondary {
+				background: transparent;
+				border: 1px solid #52617b;
+				color: var(--text);
+			}
+			section {
+				padding: 40px 0 52px;
+				border-top: 1px solid var(--line);
+			}
+			.section-sub {
+				color: var(--muted);
+				margin: 0 0 25px;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px;
+			}
+			.card {
+				background: linear-gradient(145deg, var(--panel), #11192a);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				padding: 23px;
+			}
+			.card p {
+				color: #b6c5dc;
+				margin: 8px 0;
+			}
+			.meta {
+				font-size: 13px;
+				color: var(--accent);
+				font-weight: 700;
+			}
+			.job {
+				padding: 24px 0;
+				border-bottom: 1px solid var(--line);
+			}
+			.job:last-child {
+				border: 0;
+			}
+			.job-head {
+				display: flex;
+				justify-content: space-between;
+				gap: 16px;
+				flex-wrap: wrap;
+			}
+			.job-head h3 {
+				margin: 0;
+			}
+			.job ul,
+			.card ul {
+				padding-left: 19px;
+				color: #bdcbe0;
+			}
+			.job li,
+			.card li {
+				margin: 7px 0;
+			}
+			.tag {
+				color: var(--blue);
+				font-size: 13px;
+			}
+			.metric {
+				font-size: 28px;
+				font-weight: 800;
+				color: var(--accent);
+			}
+			.three {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 15px;
+			}
+			.diagram {
+				display: flex;
+				align-items: center;
+				gap: 9px;
+				flex-wrap: wrap;
+				margin: 15px 0;
+			}
+			.node {
+				background: #1b3044;
+				border: 1px solid #3d6072;
+				border-radius: 9px;
+				padding: 9px 12px;
+				font-size: 13px;
+			}
+			.arrow {
+				color: var(--accent);
+			}
+			.note {
+				border-left: 3px solid var(--amber);
+				padding: 13px 18px;
+				background: #272536;
+				color: #e9d6b5;
+				border-radius: 0 9px 9px 0;
+			}
+			.footer {
+				padding: 35px 0;
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.toc {
+				display: flex;
+				gap: 9px;
+				flex-wrap: wrap;
+			}
+			.toc a {
+				border: 1px solid var(--line);
+				padding: 7px 11px;
+				border-radius: 8px;
+			}
+			.private-banner {
+				background: #3b2d1d;
+				border-bottom: 1px solid #8e6739;
+				color: #ffdfac;
+				padding: 10px 0;
+				font-size: 13px;
+			}
+			.details {
+				margin: 14px 0;
+			}
+			.details summary {
+				cursor: pointer;
+				color: var(--accent);
+				font-weight: 700;
+			}
+			.details[open] {
+				padding-bottom: 10px;
+			}
+			code {
+				color: #a6e9d8;
+				background: #172638;
+				padding: 2px 5px;
+				border-radius: 4px;
+			}
+			pre {
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				background: #080e1b;
+				padding: 17px;
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				color: #b7d6ed;
+				font-size: 13px;
+			}
+			.filter {
+				display: flex;
+				gap: 9px;
+				flex-wrap: wrap;
+				margin: 16px 0 23px;
+			}
+			.filter button {
+				background: #17263b;
+				color: #d5e2f2;
+				border: 1px solid #3a4c66;
+				border-radius: 9px;
+				padding: 8px 13px;
+				cursor: pointer;
+			}
+			.filter button.active {
+				background: var(--accent);
+				color: #10252b;
+			}
+			.hide {
+				display: none !important;
+			}
+			@media (max-width: 700px) {
+				.grid,
+				.three {
+					grid-template-columns: 1fr;
+				}
+				.hero {
+					padding: 65px 0 45px;
+				}
+				.links {
+					gap: 9px;
+				}
+				.nav .wrap {
+					align-items: flex-start;
+					flex-direction: column;
+					padding-top: 12px;
+					padding-bottom: 12px;
+				}
+				.card {
+					padding: 18px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="nav">
+			<div class="wrap">
+				<a class="brand" href="#top">SOFTWARE ENGINEER / PORTFOLIO</a>
+				<div class="links">
+					<a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a
+					><a href="#skills">Skills</a><a href="#contact">Contact</a>
+				</div>
+			</div>
+		</nav>
+		<main id="top">
+			<div class="wrap">
+				<header class="hero">
+					<div class="eyebrow">Senior Backend Developer · Malaysia</div>
+					<h1>Building reliable<br /><span style="color: var(--accent)">backend systems.</span></h1>
+					<p class="lead">
+						Software engineer with approximately 10 years of experience across financial trading platforms,
+						iGaming integrations, real-time multiplayer services, and cloud-based applications. Strongest in
+						PHP, Node.js, MySQL, Redis, and API-driven backend development.
+					</p>
+					<div class="chips">
+						<span class="chip">PHP / ThinkPHP / Yii2</span><span class="chip">Node.js / Express / Hapi</span
+						><span class="chip">MySQL / Redis</span><span class="chip">WebSocket / Socket.IO</span
+						><span class="chip">AWS Lambda</span>
+					</div>
+					<div class="actions">
+						<a class="btn" href="#projects">Explore projects</a
+						><a class="btn secondary" href="#contact">Get in touch</a>
+					</div>
+				</header>
+				<section id="about">
+					<div class="eyebrow">01 / About</div>
+					<h2>From APIs to business-critical workflows</h2>
+					<p class="lead">
+						I work across requirements analysis, database design, REST APIs, integrations, real-time
+						services, background jobs, deployment, troubleshooting, and production maintenance. My
+						experience spans both platform integration and provider-side gaming systems, as well as
+						transactional financial applications.
+					</p>
+					<div class="three">
+						<div class="card">
+							<div class="metric">~10</div>
+							<strong>Years in software</strong>
+							<p>2016–2026 professional experience</p>
+						</div>
+						<div class="card">
+							<div class="metric">3</div>
+							<strong>Industries / contexts</strong>
+							<p>Financial technology, iGaming, digital services</p>
+						</div>
+						<div class="card">
+							<div class="metric">End-to-end</div>
+							<strong>Backend ownership</strong>
+							<p>Design, implementation, deployment, maintenance</p>
+						</div>
+					</div>
+				</section>
+				<section id="experience">
+					<div class="eyebrow">02 / Experience</div>
+					<h2>Work experience</h2>
+					<article class="job">
+						<div class="job-head">
+							<h3>Senior PHP Developer · Rentas Ara Sdn Bhd</h3>
+							<span class="meta">Nov 2020 – Oct 2026</span>
+						</div>
+						<div class="tag">PHP · ThinkPHP · MySQL · Redis · Workerman · WebSocket · Linux</div>
+						<ul>
+							<li>
+								Developed and maintained backend services for financial trading and wealth-management
+								platforms, including mobile/web APIs and operations workflows.
+							</li>
+							<li>
+								Worked on order placement, matching-related processing, positions, IPO
+								subscription/allocation, settlement, wallet flows, and audit-oriented administrative
+								processes.
+							</li>
+							<li>
+								Implemented scheduled and asynchronous jobs, market-data integrations, transactional
+								business logic, and real-time updates.
+							</li>
+							<li>Handled SQL optimization, debugging, deployment, and ongoing system maintenance.</li>
+						</ul>
+					</article>
+					<article class="job">
+						<div class="job-head">
+							<h3>Software Developer · Fate Hub Sdn Bhd</h3>
+							<span class="meta">Apr 2020 – Sep 2020</span>
+						</div>
+						<div class="tag">Node.js · AWS Lambda · API Gateway · MySQL / Sequelize · React</div>
+						<ul>
+							<li>
+								Contributed to a serverless application backend and React-based administration system
+								for appointment, order, user, content, and notification workflows.
+							</li>
+							<li>Worked with AWS Cognito, S3, third-party payments, and scheduled services.</li>
+						</ul>
+					</article>
+					<article class="job">
+						<div class="job-head">
+							<h3>Backend Developer · Pentajeu Sdn Bhd</h3>
+							<span class="meta">Feb 2016 – Apr 2020</span>
+						</div>
+						<div class="tag">Node.js · Hapi · Express · Socket.IO · PHP / Yii2 · MySQL</div>
+						<ul>
+							<li>
+								Built and integrated gaming backend services across provider APIs, wallet operations,
+								gaming platforms, and real-time multiplayer.
+							</li>
+							<li>
+								Worked on both operator-side third-party gaming integrations and provider-side
+								game-server APIs.
+							</li>
+							<li>
+								Supported shared platform components, backoffice functions, and deployment/maintenance
+								within a small development team.
+							</li>
+						</ul>
+					</article>
+				</section>
+				<section id="projects">
+					<div class="eyebrow">03 / Selected Projects</div>
+					<h2>Systems I've worked on</h2>
+					<p class="section-sub">
+						Representative experience, described at a high level to protect proprietary details.
+					</p>
+					<div class="filter">
+						<button class="active" onclick="filterProjects('all',this)">All</button
+						><button onclick="filterProjects('finance',this)">Finance</button
+						><button onclick="filterProjects('gaming',this)">Gaming</button
+						><button onclick="filterProjects('cloud',this)">Cloud</button>
+					</div>
+					<div class="grid">
+						<div class="card" data-project="finance">
+							<div class="meta">FINANCIAL SYSTEMS</div>
+							<h3>Trading & Wealth Platform</h3>
+							<p>
+								Transactional backend workflows covering orders, positions, wallet records, IPO
+								operations, settlement, market-data integrations, and administrative reviews.
+							</p>
+							<div class="chips">
+								<span class="chip">ThinkPHP</span><span class="chip">MySQL</span
+								><span class="chip">Redis</span><span class="chip">WebSocket</span>
+							</div>
+						</div>
+						<div class="card" data-project="gaming">
+							<div class="meta">IGAMING · INTEGRATION</div>
+							<h3>GII — Game Provider Adapters</h3>
+							<p>
+								Node.js integration services connecting an operator platform to multiple external gaming
+								providers, including player sessions, wallet callbacks, and transaction reconciliation.
+							</p>
+							<div class="chips">
+								<span class="chip">Node.js</span><span class="chip">Hapi</span
+								><span class="chip">Sequelize</span>
+							</div>
+						</div>
+						<div class="card" data-project="gaming">
+							<div class="meta">IGAMING · PLATFORM</div>
+							<h3>gii365 — Gaming Platform</h3>
+							<p>
+								PHP-based gaming platform and backoffice covering provider configuration, player
+								accounts, wallet transfers, and partner integrations.
+							</p>
+							<div class="chips">
+								<span class="chip">PHP / Yii2</span><span class="chip">MySQL</span
+								><span class="chip">AWS</span>
+							</div>
+						</div>
+						<div class="card" data-project="gaming">
+							<div class="meta">IGAMING · PROVIDER SIDE</div>
+							<h3>Vela Gaming — Game Server & Wallet APIs</h3>
+							<p>
+								Multi-game provider backend with bet processing, seamless and transfer wallet models,
+								settlement/refund flows, and host-facing APIs.
+							</p>
+							<div class="chips">
+								<span class="chip">PHP / Yii2</span><span class="chip">MySQL</span
+								><span class="chip">Transactions</span>
+							</div>
+						</div>
+						<div class="card" data-project="gaming">
+							<div class="meta">REAL-TIME · MULTIPLAYER</div>
+							<h3>Yippi — Multiplayer Game Service</h3>
+							<p>
+								Real-time four-player multiplayer backend with matchmaking, room lifecycle, event
+								broadcasting, and disconnection handling.
+							</p>
+							<div class="chips">
+								<span class="chip">Node.js</span><span class="chip">Express</span
+								><span class="chip">Socket.IO</span>
+							</div>
+						</div>
+						<div class="card" data-project="cloud">
+							<div class="meta">SERVERLESS · DIGITAL SERVICES</div>
+							<h3>eMingli360 — Application Backend</h3>
+							<p>
+								Serverless APIs and administration workflows for consultant scheduling, appointments,
+								orders, content, notifications, and payments.
+							</p>
+							<div class="chips">
+								<span class="chip">AWS Lambda</span><span class="chip">Node.js</span
+								><span class="chip">React</span>
+							</div>
+						</div>
+					</div>
+				</section>
+				<section id="skills">
+					<div class="eyebrow">04 / Skills</div>
+					<h2>Technical toolkit</h2>
+					<div class="grid">
+						<div class="card">
+							<h3>Core backend</h3>
+							<p>
+								PHP, ThinkPHP, Yii2, Node.js, JavaScript, REST APIs, WebSocket, Socket.IO, Hapi.js,
+								Express.js
+							</p>
+						</div>
+						<div class="card">
+							<h3>Data & messaging</h3>
+							<p>
+								MySQL, Redis, SQL tuning, transactions, queues, pub/sub; introductory exposure to
+								MongoDB and AWS DynamoDB
+							</p>
+						</div>
+						<div class="card">
+							<h3>Cloud & operations</h3>
+							<p>
+								AWS Lambda, API Gateway, Cognito, S3, Linux, Nginx, Git, scheduled jobs, deployment,
+								troubleshooting
+							</p>
+						</div>
+						<div class="card">
+							<h3>Frontend & collaboration</h3>
+							<p>
+								JavaScript, Vue.js, React, technical requirement analysis, database design,
+								cross-functional delivery
+							</p>
+						</div>
+					</div>
+				</section>
+				<section id="contact">
+					<div class="eyebrow">05 / Contact</div>
+					<h2>Let's connect</h2>
+					<p class="lead">
+						Open to conversations about senior backend engineering, platform integrations, and real-time
+						systems.
+					</p>
+					<p class="muted">
+						Add your verified email, LinkedIn, GitHub, and downloadable résumé links here before publishing.
+					</p>
+					<div class="actions">
+						<a
+							class="btn secondary"
+							href="https://www.linkedin.com/in/tan-wei-meng-717121aa/"
+							rel="noopener noreferrer"
+							target="_blank"
+							>LinkedIn
+						</a>
+					</div>
+				</section>
+			</div>
+		</main>
+		<footer class="footer">
+			<div class="wrap">© 2026 · Software Engineer Portfolio · Static HTML, CSS & JavaScript</div>
+		</footer>
+		<script>
+			function filterProjects(type, button) {
+				document
+					.querySelectorAll("[data-project]")
+					.forEach((x) => x.classList.toggle("hide", type !== "all" && x.dataset.project !== type));
+				document.querySelectorAll(".filter button").forEach((x) => x.classList.remove("active"));
+				button.classList.add("active");
+			}
+		</script>
+	</body>
+</html>
